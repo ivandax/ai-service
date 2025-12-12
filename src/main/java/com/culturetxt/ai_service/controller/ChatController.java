@@ -22,4 +22,13 @@ public class ChatController {
         response.put("timestamp", new Date().toString());
         return response;
     }
+
+    @RequestMapping(value = "/ask", method = RequestMethod.GET)
+    @ResponseStatus(HttpStatus.OK)
+    public Map<String, String> ask() {
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "This is a protected endpoint. You are authenticated!");
+        response.put("timestamp", new Date().toString());
+        return response;
+    }
 }
