@@ -44,6 +44,7 @@ public class SecurityConfig {
                         UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/chat/test").permitAll()
+                        .requestMatchers("/chat/test-protected").authenticated()
                         .requestMatchers("/chat/ask").authenticated()
                         .anyRequest().permitAll()
                 ).cors(Customizer.withDefaults());
