@@ -46,6 +46,8 @@ public class SecurityConfig {
                         .requestMatchers("/chat/test").permitAll()
                         .requestMatchers("/chat/test-protected").authenticated()
                         .requestMatchers("/chat/ask").authenticated()
+                        .requestMatchers("/chat/ask-stream").authenticated()
+                        .requestMatchers("/chat/get-stream").authenticated()
                         .anyRequest().permitAll()
                 ).cors(Customizer.withDefaults());
 

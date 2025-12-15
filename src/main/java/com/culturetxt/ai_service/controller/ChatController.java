@@ -6,12 +6,16 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 
 @RestController
 @RequestMapping("/chat")
@@ -43,5 +47,21 @@ public class ChatController {
     public String ask(@RequestBody Map<String, String> payload) {
         String message = payload.getOrDefault("message", "Hello, how are you?");
         return chatService.ask(message);
+    }
+
+    @RequestMapping(value = "/ask-stream", method = RequestMethod.POST)
+    @ResponseStatus(HttpStatus.OK)
+    public String askStream(@RequestBody Map<String, String> payload) {
+        String message = payload.getOrDefault("message", "Hello, how are you?");
+        return chatService.askStream(message);
+    }
+
+    @RequestMapping(
+            value = "/get-stream",
+            method = RequestMethod.GET,
+            produces = "text/event-stream"
+    )
+    public Flux<String> getStream(@RequestParam("conversationId") String conversationId) {
+        return chatService.getStream(conversationId);
     }
 }
